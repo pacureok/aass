@@ -1,0 +1,93 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #333;
+    font-family: Arial, sans-serif;
+    overflow: hidden; /* Evita barras de desplazamiento si algo se sale */
+}
+
+#game-container {
+    position: relative;
+    width: 600px;
+    height: 200px;
+    background-color: #87CEEB; /* Cielo */
+    border-bottom: 5px solid #228B22; /* Suelo */
+    overflow: hidden; /* Asegura que los elementos fuera del contenedor no se vean */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+#player {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: #FFD700; /* Dorado */
+    bottom: 0;
+    left: 50px;
+    transition: bottom 0.2s ease-out; /* Animación de salto */
+    border: 2px solid #DAA520;
+}
+
+#obstacle {
+    position: absolute;
+    width: 20px;
+    height: 40px;
+    background-color: #DC143C; /* Rojo */
+    bottom: 0;
+    right: -20px; /* Empieza fuera de la pantalla */
+    border: 2px solid #8B0000;
+}
+
+#score {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: white;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+#startButton, #restartButton {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 15px 30px;
+    font-size: 1.5em;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 5px #388E3C;
+    transition: all 0.2s ease;
+}
+
+#startButton:hover, #restartButton:hover {
+    background-color: #45a049;
+    box-shadow: 0 3px #388E3C;
+    transform: translate(-50%, -50%) translateY(2px);
+}
+
+#gameOverScreen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 10;
+}
+
+.hidden {
+    display: none !important;
+}
